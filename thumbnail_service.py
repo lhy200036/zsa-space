@@ -48,7 +48,11 @@ MAX_THUMB_SOURCE_BYTES = 300 * 1024 * 1024
 
 
 def _load_cn_font(size: int):
-    for fp in (r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf"):
+    for fp in (
+        r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf",
+        "/System/Library/Fonts/PingFang.ttc", "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+    ):
         if os.path.isfile(fp):
             try:
                 return ImageFont.truetype(fp, size)

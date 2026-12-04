@@ -9,7 +9,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def _cn_font(size: int):
-    for fp in (r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\msyh.ttc"):
+    for fp in (
+        r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\msyh.ttc",
+        "/System/Library/Fonts/PingFang.ttc", "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+    ):
         if os.path.isfile(fp):
             try:
                 return ImageFont.truetype(fp, size)

@@ -6,8 +6,11 @@ import io
 import json
 import platform
 import socket
+import sys
 from datetime import datetime
 import kb_store
+
+_LAN_IP_CACHE = ""
 
 ACTION_LABELS = {
     "INGEST": "文件入库",
@@ -49,25 +52,33 @@ def init_activity_table():
 
 
 def _get_lan_ip() -> str:
-    try:
-        ips = [info[4][0] for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)]
-        for pref in ("192.168.", "10."):
-            for ip in ips:
-                if ip.startswith(pref):
-                    return ip
-    except Exception:
-        pass
+    global _LAN_IP_CACHE
+    if _LAN_IP_CACHE:
+        return _LAN_IP_CACHE
+    ip = ""
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.settimeout(0.2)
         s.connect(("10.255.255.255", 1))
         ip = s.getsockname()[0]
         s.close()
-        if ip and not ip.startswith("127."):
-            return ip
     except Exception:
-        pass
-    return "127.0.0.1"
+        ip = ""
+    # 仅在 Windows 且拿到虚拟网段(172.*)时尝试筛选 192.168/10 办公网段；macOS 严禁调用 getaddrinfo(.local) 避免 mDNS 阻塞
+    if sys.platform == "win32" and (not ip or ip.startswith(("127.", "172."))):
+        try:
+            ips = [info[4][0] for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)]
+            for pref in ("192.168.", "10."):
+                for cand in ips:
+                    if cand.startswith(pref):
+                        ip = cand
+                        break
+                if ip.startswith(pref):
+                    break
+        except Exception:
+            pass
+    _LAN_IP_CACHE = ip if (ip and not ip.startswith("127.")) else "127.0.0.1"
+    return _LAN_IP_CACHE
 
 
 def get_local_device_info() -> dict:

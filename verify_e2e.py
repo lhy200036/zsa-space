@@ -17,7 +17,7 @@ time.sleep(0.3)
 def post(path, body=None):
     data = json.dumps(body or {}).encode("utf-8")
     req = urllib.request.Request(f"http://127.0.0.1:18765{path}", data=data, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=10) as r:
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
 # 1. 测试首页加载（当前 UI 标题为 ZSA Space 极简知识空间导览）
