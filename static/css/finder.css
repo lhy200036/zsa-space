@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Apple macOS Finder Liquid Glass File Browser (Icons / List / Gallery Modes)
+   ========================================================================== */
+
+.finder-mode-switch {
+  display: inline-flex; align-items: center; padding: 2px; border-radius: 999px;
+  background: var(--glass-surface); border: 1px solid var(--glass-border);
+}
+.finder-mode-btn {
+  height: 28px; padding: 0 11px; border: none; border-radius: 999px;
+  background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  transition: background 0.2s var(--spring-fluid), color 0.2s;
+}
+.finder-mode-btn:hover { color: var(--ink); }
+.finder-mode-btn.active {
+  background: var(--glass-bg-hover); color: var(--ink); font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Mode 1: macOS Finder Clean Borderless Icon View (object-fit: contain, zero cropping!) */
+.finder-icons-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 20px 16px; padding: 4px 2px;
+}
+.fi-item {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 8px 8px 10px; border-radius: 18px; cursor: pointer;
+  transition: background 0.22s var(--spring-fluid), transform 0.34s var(--spring-liquid);
+}
+.fi-item:hover { background: var(--glass-surface); transform: translate3d(0, -2px, 0); }
+.fi-item.selected { background: var(--accent-soft); }
+
+.fi-thumb {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 13px; overflow: hidden;
+  background: rgba(15, 20, 32, 0.45); border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex; align-items: center; justify-content: center; padding: 6px;
+  transition: border-color 0.2s, box-shadow 0.24s;
+}
+[data-theme="light"] .fi-thumb { background: rgba(255, 255, 255, 0.72); }
+.fi-item.selected .fi-thumb { border-color: var(--accent-2); box-shadow: 0 0 0 2.5px var(--accent-soft); }
+.fi-thumb img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+  border-radius: 7px; display: block;
+}
+.fi-doc-icon {
+  width: 52px; height: 62px; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--glass-border-strong); box-shadow: var(--glass-highlight);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-2);
+}
+.fi-doc-icon.is-danger { color: var(--red); border-color: rgba(255, 69, 58, 0.45); }
+
+.fi-hover-acts {
+  position: absolute; top: 6px; right: 6px; display: flex; gap: 4px;
+  opacity: 0; transform: translateY(3px); transition: opacity 0.2s, transform 0.25s var(--spring-liquid);
+}
+.fi-item:hover .fi-hover-acts { opacity: 1; transform: translateY(0); }
+
+.fi-name {
+  width: 100%; text-align: center; font-size: 12px; font-weight: 500; color: var(--ink);
+  line-height: 1.35; padding: 2px 6px; border-radius: 7px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  word-break: break-all;
+}
+.fi-item.selected .fi-name { background: var(--accent); color: #fff; }
+.fi-sub { font-size: 10.5px; color: var(--ink-3); text-align: center; white-space: nowrap; }
+
+/* Mode 2: macOS Finder List View (Ultra-dense scannable rows) */
+.finder-list-wrap {
+  border-radius: 20px; overflow: hidden;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass), var(--glass-highlight);
+}
+.fl-head, .fl-row {
+  display: grid; grid-template-columns: minmax(220px, 2.4fr) 96px minmax(110px, 1.1fr) 86px 76px 92px;
+  align-items: center; gap: 10px; padding: 8px 14px;
+}
+.fl-head {
+  font-size: 11px; font-weight: 600; color: var(--ink-3);
+  border-bottom: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.025);
+}
+.fl-row {
+  font-size: 12.5px; color: var(--ink-2); cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045); transition: background 0.16s;
+}
+.fl-row:nth-child(even) { background: rgba(255, 255, 255, 0.018); }
+.fl-row:hover { background: var(--glass-surface-2); color: var(--ink); }
+.fl-row.selected { background: var(--accent-soft); color: var(--ink); }
+.fl-name-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fl-mini-thumb {
+  width: 30px; height: 24px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
+  background: rgba(15, 20, 32, 0.45); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 9px; color: var(--accent-2);
+}
+.fl-mini-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.fl-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-acts { display: inline-flex; gap: 5px; justify-content: flex-end; }
+
+/* Mode 3: macOS Finder Gallery View (Hero Stage + Right Inspector + Bottom Filmstrip) */
+.finder-gallery-shell { display: flex; flex-direction: column; gap: 14px; }
+.fg-stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) 276px; gap: 16px; }
+.fg-preview {
+  height: 440px; border-radius: 24px; padding: 18px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass), var(--glass-highlight);
+  display: flex; align-items: center; justify-content: center; cursor: zoom-in;
+}
+.fg-preview img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+.fg-info {
+  border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 11px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass), var(--glass-highlight);
+}
+.fg-info h3 { font-size: 14.5px; font-weight: 650; color: var(--ink); word-break: break-all; line-height: 1.4; }
+.fg-kv { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--glass-border); }
+.fg-kv span:first-child { color: var(--ink-3); }
+.fg-kv span:last-child { color: var(--ink); font-weight: 500; text-align: right; }
+.fg-strip {
+  display: flex; gap: 10px; overflow-x: auto; padding: 10px 12px; border-radius: 20px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+.fg-strip-item {
+  width: 82px; height: 62px; flex-shrink: 0; border-radius: 11px; padding: 4px; cursor: pointer;
+  background: rgba(15, 20, 32, 0.45); border: 2px solid transparent;
+  display: flex; align-items: center; justify-content: center; transition: transform 0.24s var(--spring-liquid), border-color 0.2s;
+}
+.fg-strip-item:hover { transform: translateY(-2px); }
+.fg-strip-item.active { border-color: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-soft); }
+.fg-strip-item img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+@media (max-width: 960px) {
+  .fg-stage-grid { grid-template-columns: 1fr; }
+  .fl-head, .fl-row { grid-template-columns: minmax(160px, 2fr) 80px 80px 84px; }
+  .fl-hide-sm { display: none; }
+}

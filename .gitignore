@@ -1,0 +1,29 @@
+# Python & PyInstaller build artifacts
+__pycache__/
+*.pyc
+*.pyo
+build/
+dist/
+*.spec
+
+# Runtime local data & caches (never commit company archive data!)
+zsa_kb.db
+zsa_kb.db-shm
+zsa_kb.db-wal
+.thumb_cache/
+.ingest_staging/
+.webview_cache/
+output_exports/
+.lan_server_config.json
+server_profiles.json
+启动日志.txt
+ZSA_Space_error.log
+.smoke_ok
+
+# Generated local demo & test archives
+demo_*/
+中盛建筑_标准归档知识库/
+_theme_*.png
+_ui_*.png
+.DS_Store
+Thumbs.db

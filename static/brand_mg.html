@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZSA × Vchoice × 海芯新场景 · Brand Motion</title>
+  <link rel="stylesheet" href="css/brand_mg.css?v=1" />
+</head>
+<body>
+  <canvas id="mgCanvas"></canvas>
+  <div class="mg-vignette" aria-hidden="true"></div>
+
+  <main class="mg-stage">
+    <!-- Act II: ZSA 中盛建筑 -->
+    <section class="mg-act" id="actZsa">
+      <div class="mg-solo-wrap">
+        <img class="mg-solo-logo logo-white-src" src="assets/logos/zsa.png" alt="ZSA 中盛建筑" />
+        <div class="mg-sheen" id="sheenZsa"></div>
+      </div>
+      <div class="mg-caption">01 · ARCHITECTURE &amp; SPATIAL DESIGN</div>
+      <div class="mg-rule-bar" style="color:#64d2ff;"></div>
+    </section>
+
+    <!-- Act III: Vchoice 维创品牌 -->
+    <section class="mg-act" id="actVchoice">
+      <div class="mg-solo-wrap">
+        <img class="mg-solo-logo logo-white-src" src="assets/logos/vchoice.png" alt="Vchoice 维创品牌" />
+        <div class="mg-sheen" id="sheenVchoice"></div>
+      </div>
+      <div class="mg-caption">02 · CULTURE &amp; BRAND IDENTITY</div>
+      <div class="mg-rule-bar" style="color:#f0abfc;"></div>
+    </section>
+
+    <!-- Act IV: 海芯新场景 -->
+    <section class="mg-act" id="actHaixin">
+      <div class="mg-solo-wrap">
+        <img class="mg-solo-logo logo-inv-dark" src="assets/logos/haixin.png" alt="海芯新场景" />
+        <div class="mg-sheen" id="sheenHaixin"></div>
+      </div>
+      <div class="mg-caption">03 · INTELLIGENT SCENARIOS</div>
+      <div class="mg-rule-bar" style="color:#5eead4;"></div>
+    </section>
+
+    <!-- Act V: Grand Trinity Liquid Glass Monolith -->
+    <section class="mg-act" id="actFinale">
+      <div class="mg-monolith">
+        <div class="mg-trinity-item" id="triZsa"><img class="logo-white-src" src="assets/logos/zsa.png" alt="ZSA" /></div>
+        <div class="mg-trinity-sep" id="triSep1"></div>
+        <div class="mg-trinity-item" id="triVchoice"><img class="logo-white-src" src="assets/logos/vchoice.png" alt="Vchoice" /></div>
+        <div class="mg-trinity-sep" id="triSep2"></div>
+        <div class="mg-trinity-item" id="triHaixin"><img class="logo-inv-dark" src="assets/logos/haixin.png" alt="海芯新场景" /></div>
+        <div class="mg-sheen" id="sheenFinale"></div>
+      </div>
+      <div class="mg-finale-sub" id="finaleSub">THREE ENTITIES · ONE SPATIAL ECOSYSTEM</div>
+    </section>
+  </main>
+
+  <div class="mg-controls">
+    <button class="mg-btn" id="btnPlay" onclick="mgTogglePlay()">暂停</button>
+    <button class="mg-btn" onclick="mgReplay()">重播</button>
+    <div class="mg-prog-track" onclick="mgScrub(event)" title="拖动进度">
+      <div class="mg-prog-fill" id="mgProgFill"></div>
+    </div>
+    <button class="mg-btn" id="btnCutMode" onclick="mgToggleCutMode()">快切 2.5s</button>
+    <button class="mg-btn" id="btnSpeed" onclick="mgToggleSpeed()">1.0x</button>
+    <button class="mg-btn" onclick="mgToggleTheme()">暗/浅</button>
+    <button class="mg-btn" onclick="mgCloseOverlay()">返回</button>
+  </div>
+
+  <script src="brand_mg_canvas.js?v=2"></script>
+  <script src="brand_mg_kinetic.js?v=2"></script>
+  <script src="brand_mg.js?v=2"></script>
+</body>
+</html>

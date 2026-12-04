@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Liquid Glass Async Scan Job Pill & Atomic Organize Controls
+   ========================================================================== */
+
+.job-pill {
+  position: fixed; bottom: 28px; left: 22px; z-index: 26; overflow: hidden;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px 11px 15px; border-radius: 22px; min-width: 280px; max-width: 440px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--shadow-float), var(--glass-highlight);
+  transform: translate3d(0, 20px, 0) scale(0.94); opacity: 0; pointer-events: none;
+  transition: transform 0.44s var(--spring-liquid), opacity 0.28s var(--spring-fluid);
+}
+.job-pill::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--accent-2), #a78bfa, transparent);
+  background-size: 200% 100%;
+  animation: jobSweep 1.4s linear infinite;
+}
+.job-pill.paused::after { animation: none; background: var(--amber); opacity: 0.55; }
+@keyframes jobSweep { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.job-pill.show { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; }
+
+.bridge-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.job-pill-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2);
+  animation: jobPulse 1.5s ease-in-out infinite;
+}
+.job-pill.paused .job-pill-dot { background: var(--amber); animation: none; }
+@keyframes jobPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+.job-pill-info { display: flex; flex-direction: column; min-width: 0; }
+.job-pill-main {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.job-pill-sub {
+  font-size: 10.5px; color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.job-pill-btns { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.job-mini-btn {
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--glass-border);
+  background: var(--glass-surface); color: var(--ink); font-size: 11px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.18s, transform 0.2s var(--spring-bouncy);
+}
+.job-mini-btn:hover { background: var(--glass-surface-2); transform: scale(1.08); }
+
+/* Compact NAS Scale Bar inside Ingest Drawer */
+.scale-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding-top: 10px; border-top: 1px solid var(--glass-border);
+}
+.scale-btn {
+  height: 34px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--glass-border);
+  background: var(--glass-surface); color: var(--ink-2); font-size: 12px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.22s var(--spring-bouncy);
+}
+.scale-btn:hover { background: var(--glass-surface-2); color: var(--ink); border-color: var(--glass-border-strong); transform: translateY(-1px); }
+.scale-btn:active { transform: scale(0.96); }

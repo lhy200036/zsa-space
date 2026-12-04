@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Onboarding Glass Card, 3D Neural Mindmap Stage & Floating Liquid Dock
+   ========================================================================== */
+
+.onboarding-wrap {
+  position: relative; z-index: 2;
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 96px 20px 44px;
+}
+.onboarding-card {
+  position: relative; width: 100%; max-width: 540px;
+  padding: 40px 36px 32px; border-radius: 32px; text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float), var(--glass-highlight);
+  animation: glassRise 0.62s var(--spring-fluid) both;
+  overflow: hidden;
+}
+/* Interactive specular liquid highlight */
+.onboarding-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 25%) var(--my, 15%), rgba(255, 255, 255, 0.14), transparent 60%);
+  opacity: 0.9; transition: opacity 0.3s;
+}
+@keyframes glassRise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.onboarding-icon {
+  width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, rgba(100, 210, 255, 0.24), rgba(167, 139, 250, 0.10));
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-highlight), 0 12px 28px rgba(56, 163, 255, 0.18);
+  color: var(--accent-2);
+}
+.onboarding-card h1 {
+  font-size: 26px; font-weight: 650; line-height: 1.2; letter-spacing: -0.025em;
+  margin-bottom: 24px; color: var(--ink);
+}
+
+.path-group { display: flex; gap: 8px; margin-bottom: 18px; }
+.path-group .input { flex: 1; height: 42px; border-radius: 999px; padding: 0 16px; }
+.path-group .btn { height: 42px; padding: 0 16px; }
+
+/* Visual Liquid Glass Action Tiles (replacing verbose text links) */
+.action-tiles {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--glass-border);
+}
+.action-tile {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 15px; border-radius: 18px; cursor: pointer;
+  background: var(--glass-surface); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); color: var(--ink);
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  transition: transform 0.34s var(--spring-liquid), background 0.22s, border-color 0.22s;
+}
+.action-tile:hover { transform: translate3d(0, -2px, 0); background: var(--glass-surface-2); border-color: var(--glass-border-strong); }
+.action-tile:active { transform: scale(0.97); }
+.action-tile-l { display: inline-flex; align-items: center; gap: 9px; }
+.action-tile svg { width: 16px; height: 16px; color: var(--accent-2); }
+.action-tile-arrow { color: var(--ink-3); font-size: 13px; }
+
+.spin-ring {
+  width: 13px; height: 13px; border-radius: 50%; display: inline-block;
+  border: 1.8px solid rgba(255, 255, 255, 0.28); border-top-color: currentColor;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================ 3D Neural Stage ============================ */
+.workspace { display: none; position: relative; z-index: 2; }
+.mindmap-stage {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  animation: stageFade 0.6s var(--spring-fluid) both;
+}
+@keyframes stageFade {
+  from { opacity: 0; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+#mindmapCanvas { width: 100%; height: 100%; display: block; user-select: none; }
+
+/* Minimalist Floating Glass Stats Capsule (top-left under nav) */
+.hud-stats {
+  position: absolute; left: 22px; top: 82px; z-index: 14;
+  display: inline-flex; align-items: center; gap: 2px; padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass), var(--glass-highlight);
+  animation: glassRise 0.6s 0.08s var(--spring-fluid) both;
+}
+.hud-item {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+}
+.hud-item i {
+  font-style: normal; font-size: 10px; font-weight: 500;
+  letter-spacing: 0.06em; color: var(--ink-3);
+}
+.hud-item b {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hud-item.danger i { color: rgba(255, 69, 58, 0.85); }
+.hud-item.danger b { color: var(--red); }
+
+/* Floating Apple Liquid Glass Bottom Dock */
+.floating-dock {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 15;
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float), var(--glass-highlight);
+  animation: dockPop 0.65s 0.12s var(--spring-liquid) both;
+}
+@keyframes dockPop {
+  from { opacity: 0; transform: translate3d(-50%, 24px, 0) scale(0.92); }
+  to   { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+}
+.dock-group { position: relative; display: inline-flex; align-items: center; gap: 2px; }
+.dock-group .slide-pill {
+  position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px;
+  background: var(--glass-bg-hover); border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), var(--glass-highlight);
+  transition: transform 0.48s var(--spring-liquid), width 0.48s var(--spring-liquid);
+  pointer-events: none; z-index: 0;
+}
+.dock-sep { width: 1px; height: 18px; margin: 0 5px; background: var(--glass-border); }
+
+.dock-btn, .dock-icon-btn {
+  position: relative; z-index: 1; border: none; background: transparent;
+  color: var(--ink-2); height: 32px; padding: 0 14px; border-radius: 999px;
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: color var(--dur-fast) var(--spring-fluid),
+              background var(--dur-fast) var(--spring-fluid),
+              transform var(--dur-fast) var(--spring-bouncy);
+}
+.dock-btn:hover, .dock-icon-btn:hover { color: var(--ink); }
+.dock-btn:active, .dock-icon-btn:active { transform: scale(0.94); }
+.dock-btn.active { color: var(--ink); font-weight: 600; }
+.dock-icon-btn.active { color: var(--accent-2); background: var(--accent-soft); }
+
+.mm-gesture-hint {
+  position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 10.5px; color: var(--ink-3); pointer-events: none; white-space: nowrap;
+}
+.mm-gesture-hint span { display: inline-flex; align-items: center; gap: 4px; opacity: 0.78; }
+
+/* Floating Glass Node Tooltip */
+.mm-tooltip {
+  position: absolute; top: 0; left: 0; z-index: 18; pointer-events: none;
+  padding: 8px 14px; border-radius: 16px; max-width: 280px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--shadow-glass), var(--glass-highlight);
+  opacity: 0; transform: translate3d(0, 6px, 0) scale(0.94);
+  transition: opacity 0.22s var(--spring-fluid), transform 0.34s var(--spring-liquid);
+}
+.mm-tooltip.visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+.mm-tooltip-title { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.mm-tooltip-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
