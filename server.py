@@ -4,6 +4,7 @@
 import json
 import mimetypes
 import os
+import socketserver
 import subprocess
 import sys
 import urllib.parse
@@ -663,12 +664,30 @@ def _say(text: str, ascii_fallback: str = "") -> None:
         print(ascii_fallback or text.encode("ascii", "replace").decode("ascii"), flush=True)
 
 
+class ZSAHTTPServer(ThreadingHTTPServer):
+    """去掉 HTTPServer.server_bind 里的 socket.getfqdn() 反向 DNS 反查。
+
+    标准库 server_bind 会对绑定地址做一次 gethostbyaddr；在 macOS（尤其是 GitHub Actions
+    的 macos runner）上这一步会走 mDNSResponder，DNS 不响应时阻塞 30~40s，表现为
+    「服务起来了但第一个请求要等半分钟」甚至 CI 端 urllib 超时。本项目只在本机回环监听，
+    server_name 直接用绑定地址即可，无需反查。
+    """
+
+    daemon_threads = True
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = host or "127.0.0.1"
+        self.server_port = port
+
+
 def bind_server(port: int):
     """优先使用指定端口，被占用时自动顺延，避免用户看到红色 traceback"""
     last_err = None
     for candidate in [port] + [p for p in range(port + 1, port + 25) if p != port]:
         try:
-            return ThreadingHTTPServer(("127.0.0.1", candidate), ZSAHandler), candidate
+            return ZSAHTTPServer(("127.0.0.1", candidate), ZSAHandler), candidate
         except OSError as e:
             last_err = e
             continue
